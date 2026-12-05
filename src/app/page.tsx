@@ -39,11 +39,13 @@ export default function Home() {
           <small className="eyebrow">{CRECI} · São Paulo</small>
           <h1>Criando conexões e bons encontros.</h1>
           <p>Corretora de imóveis de alto padrão. Especialista em W Residences.</p>
-          <a className="pill white" href={waLink(MSG)} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+          <div className="hero-cta">
+            <a className="pill white" href={waLink(MSG)} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+            <a className="pill ghost" href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram @patricia.c.inocencio</a>
+          </div>
         </div>
         <div className="cap"><b>W Residences</b><span>São Paulo</span></div>
-        <div className="cap right"><b>@patricia.c.inocencio</b><span>Instagram</span></div>
-      </section>
+              </section>
 
       <div className="sheet">
         <section className="light" id="atuacao">
