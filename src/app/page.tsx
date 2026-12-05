@@ -33,7 +33,7 @@ export default function Home() {
       <Nav />
 
       <section className="full hero pro" id="inicio">
-        <Media id="v/v4" className="bg" eager />
+        <Media id="hero-ia" className="bg" eager />
         <div className="shade" />
         <div className="center top">
           <small className="eyebrow">{CRECI} · São Paulo</small>
