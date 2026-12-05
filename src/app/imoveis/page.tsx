@@ -7,11 +7,13 @@ import { waLink } from "@/lib/contact"
 
 export const metadata: Metadata = { title: "Imóveis de alto padrão · Patricia Inocêncio" }
 
-type Params = { pretensao?: string; tipo?: string; q?: string; quartos?: string }
+// Parâmetro repetido na URL (?q=a&q=b) chega como array: vale o primeiro.
+type Params = Record<string, string | string[] | undefined>
+const um = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v)
 
 export default async function Imoveis({ searchParams }: { searchParams: Promise<Params> }) {
-  const params = await searchParams
-  const lista = filtrarImoveis(params)
+  const raw = await searchParams
+  const lista = filtrarImoveis({ pretensao: um(raw.pretensao), tipo: um(raw.tipo), q: um(raw.q), quartos: um(raw.quartos) })
 
   return (
     <main className="light" style={{ minHeight: "100svh" }}>
