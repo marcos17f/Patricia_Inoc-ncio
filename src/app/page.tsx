@@ -5,18 +5,18 @@ import { CRECI, INSTAGRAM, MSG, waLink } from "@/lib/contact"
 
 const wa = (t: string) => waLink(`Olá, Patricia! Tenho interesse em: ${t}.`)
 
-const Card = ({ id, label, sub, className = "" }: { id: string; label: string; sub: string; className?: string }) => (
+const Card = ({ id, label, sub, className = "", sound = false }: { id: string; label: string; sub: string; className?: string; sound?: boolean }) => (
   <a className={`card ${className}`} href={wa(label)} target="_blank" rel="noreferrer">
-    <div className="ph"><Media id={id} /></div>
+    <div className="ph"><Media id={id} sound={sound} /></div>
     <div className="meta"><b>{label}</b><span>{sub}</span></div>
   </a>
 )
 
 // Metragens, bairros e preços só entram com dados reais dela.
 const scenes = [
-  { id: "v/v19", title: "Um endereço à altura do extraordinário.", label: "W Residences", sub: "São Paulo" },
-  { id: "v/v27", title: "Cada detalhe pensado para viver bem.", label: "Alto padrão", sub: "Fale com a Patricia" },
-  { id: "v/v18", title: "Espaços para viver e receber.", label: "W Residences", sub: "Áreas de convivência" },
+  { id: "v/v27", title: "Um endereço à altura do extraordinário.", label: "W Residences", sub: "São Paulo" },
+  { id: "v/v28", title: "Cada detalhe pensado para viver bem.", label: "Alto padrão", sub: "Fale com a Patricia" },
+  { id: "v/v16", title: "Conforto em cada ambiente.", label: "W Residences", sub: "Áreas de convivência" },
 ]
 
 const galeria = [["g12", "Cozinha"], ["g36", "Sala de jantar"], ["g45", "Terraço"], ["g23", "Piscina"], ["g6", "Academia"], ["g2", "Spa e sauna"]]
@@ -68,9 +68,10 @@ export default function Home() {
             <h2>W Residences.</h2>
             <p>Conheça o empreendimento em que a Patricia é especialista.</p>
           </Reveal>
-          <div className="grid two">
-            <Card id="v/v12" label="W Residences" sub="Fale com a Patricia" />
-            <Card id="v/v16" label="W Residences" sub="Fale com a Patricia" />
+          <div className="grid three">
+            <Card id="v/v12" label="W Residences" sub="Fale com a Patricia" sound />
+            <Card id="v/v19" label="W Residences" sub="Fale com a Patricia" sound />
+            <Card id="v/v18" label="W Residences" sub="Fale com a Patricia" sound />
           </div>
         </section>
 
@@ -110,7 +111,7 @@ export default function Home() {
         </section>
 
         <section className="full endhero">
-          <Media id="v/v33" className="bg" />
+          <Media id="v/v33" className="bg" sound />
           <div className="shade" />
           <Reveal className="center top">
             <h2>Seu próximo endereço começa por uma conversa.</h2>
