@@ -22,7 +22,7 @@ export function Nav() {
   useEffect(() => {
     const on = () => {
       const top = document.elementsFromPoint(innerWidth / 2, 28).find((e) => e.matches(".hero,.pin,.light,footer"))
-      ref.current!.classList.toggle("dark", !!top?.matches(".hero,.pin"))
+      ref.current?.classList.toggle("dark", !!top?.matches(".hero,.pin"))
     }
     on()
     addEventListener("scroll", on, { passive: true })
@@ -47,8 +47,10 @@ export function Nav() {
 export function Parallax({ children, speed = 40, className = "" }: { children: React.ReactNode; speed?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useScroll(() => {
-    const r = ref.current!.getBoundingClientRect()
-    ref.current!.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) / innerHeight) * speed}px)`
+    const el = ref.current
+    if (!el) return // evento de scroll depois de sair da página
+    const r = el.getBoundingClientRect()
+    el.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) / innerHeight) * speed}px)`
   })
   return <div ref={ref} className={className}>{children}</div>
 }
@@ -57,8 +59,10 @@ export function Parallax({ children, speed = 40, className = "" }: { children: R
 export function ScrollScale({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   useScroll(() => {
-    const p = clamp((innerHeight - ref.current!.getBoundingClientRect().top) / (innerHeight * 0.9))
-    ref.current!.style.transform = `scale(${0.86 + 0.14 * p})`
+    const el = ref.current
+    if (!el) return
+    const p = clamp((innerHeight - el.getBoundingClientRect().top) / (innerHeight * 0.9))
+    el.style.transform = `scale(${0.86 + 0.14 * p})`
   })
   return <div ref={ref} className="scale">{children}</div>
 }
@@ -71,7 +75,8 @@ export function Tour({ scenes }: { scenes: Scene[] }) {
   const vids = useRef<(HTMLVideoElement | null)[]>([])
   const [i, setI] = useState(0)
   useScroll(() => {
-    const r = ref.current!.getBoundingClientRect()
+    if (!ref.current) return
+    const r = ref.current.getBoundingClientRect()
     setI(Math.floor(clamp(-r.top / (r.height - innerHeight), 0, 0.999) * scenes.length))
   }, [scenes.length])
   useEffect(() => {

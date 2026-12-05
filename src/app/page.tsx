@@ -1,5 +1,6 @@
 import { Media, Reveal } from "@/components/Media"
 import { Agendar, Nav, ScrollScale, Tour } from "@/components/Interactive"
+import BuscaImovel from "@/components/BuscaImovel/BuscaImovel"
 import WhatsAppChat from "@/components/WhatsAppChat"
 import { CRECI, INSTAGRAM, MSG, waLink } from "@/lib/contact"
 
@@ -52,6 +53,7 @@ export default function Home() {
           <Reveal>
             <h2 className="big">Imóveis de alto padrão, com atendimento próximo e discreto.</h2>
             <p>Especialista no W Residences.</p>
+            <div style={{ marginTop: 40 }}><BuscaImovel /></div>
           </Reveal>
           <div className="wide">
             <ScrollScale><Media id="v/v8" /></ScrollScale>

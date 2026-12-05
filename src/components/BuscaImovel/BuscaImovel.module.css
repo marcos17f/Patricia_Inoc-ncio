@@ -1,0 +1,56 @@
+.barra {
+  --bi-escuro: #212529; --bi-claro: #f8f9fa; --bi-linha: #e5e7eb; --bi-azul: #1967d2;
+  display: flex; align-items: center; gap: 4px;
+  width: 100%; max-width: 970px; min-height: 58px; margin: 0 auto; padding: 6px 8px 6px 20px;
+  background: #fff; border-radius: 50px; color: var(--bi-escuro);
+  box-shadow: 0 6px 24px rgb(0 0 0 / .12);
+}
+
+.campo { display: flex; align-items: center; gap: 8px; color: #6c757d; }
+/* divisória fina entre os campos */
+.selectBox { padding-right: 14px; margin-right: 6px; border-right: 1px solid var(--bi-linha); }
+.selectBox select, .busca input {
+  border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--bi-escuro); cursor: pointer;
+}
+.selectBox select { padding: 8px 4px; }
+.selectBox select:hover { color: var(--bi-azul); }
+/* lista aberta: item selecionado/hover em azul (aplicado pelos navegadores desktop) */
+.selectBox option { background: #fff; color: var(--bi-escuro); }
+.selectBox option:checked, .selectBox option:hover { background: var(--bi-azul); color: #fff; }
+
+.busca { flex: 1; min-width: 0; }
+.busca input { flex: 1; width: 100%; min-width: 0; padding: 10px 4px; cursor: text; }
+.busca input:focus { outline: none; }
+.busca:focus-within { border-radius: 8px; outline: 2px solid var(--bi-azul); outline-offset: 2px; }
+
+.mais, .enviar {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 22px;
+  border: 0; border-radius: 50px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.mais { background: var(--bi-claro); color: var(--bi-escuro); }
+.enviar { background: var(--bi-escuro); color: #fff; }
+.contador {
+  display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 10px; background: var(--bi-azul); color: #fff; font-size: 12px;
+}
+
+.selectBox select:focus-visible, .mais:focus-visible, .enviar:focus-visible {
+  outline: 3px solid var(--bi-azul); outline-offset: 2px;
+}
+
+/* tablet: duas linhas (campos / botões) */
+@media (max-width: 991px) {
+  .barra { flex-wrap: wrap; border-radius: 28px; padding: 10px 14px; row-gap: 8px; }
+  .busca { flex: 1 1 100%; order: 3; border-top: 1px solid var(--bi-linha); }
+  .selectBox { flex: 0 0 auto; }
+  .mais, .enviar { flex: 1; order: 4; }
+}
+
+/* celular: cartão empilhado */
+@media (max-width: 767px) {
+  .barra { flex-direction: column; align-items: stretch; border-radius: 16px; padding: 16px; gap: 10px; }
+  .campo { padding: 4px 0; border: 0; margin: 0; border-bottom: 1px solid var(--bi-linha); }
+  .selectBox select, .busca input { flex: 1; width: 100%; }
+  .busca { order: 0; flex: none; border-top: 0; }
+  .mais, .enviar { width: 100%; flex: none; }
+}
