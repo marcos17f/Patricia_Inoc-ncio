@@ -29,8 +29,9 @@ export default function WhatsAppChat() {
     }
   }, [show])
 
-  // Abre sozinho uma vez por visita, alguns segundos depois de o site carregar.
+  // Abre sozinho uma vez por visita (só em telas largas: no celular cobriria o conteúdo).
   useEffect(() => {
+    if (window.innerWidth < 720) return
     try {
       if (sessionStorage.getItem("wa-seen")) return
     } catch {}
