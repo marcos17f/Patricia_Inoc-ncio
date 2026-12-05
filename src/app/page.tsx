@@ -138,6 +138,7 @@ export default function Home() {
             <span>© Patricia Inocêncio · Corretora de Imóveis de Alto Padrão · São Paulo · {CRECI}</span>
             <a href={INSTAGRAM} target="_blank" rel="noreferrer">@patricia.c.inocencio</a>
           </div>
+          <div className="row credit"><span>Desenvolvido por MarcosLab</span></div>
           <div className="word" aria-hidden>Patricia Inocêncio</div>
         </footer>
       </div>
