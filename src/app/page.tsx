@@ -143,7 +143,7 @@ export default function Home() {
           </div>
           <div className="row credit"><span>Desenvolvido por MarcosLab</span></div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="word" src="/logo-t-claro.png" alt="Patrícia Inocêncio · Imóveis de Alto Padrão" />
+          <img className="word" src="/logo.svg" alt="Patrícia Inocêncio · Imóveis de Alto Padrão" />
         </footer>
       </div>
 

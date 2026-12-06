@@ -175,7 +175,10 @@ h1,h2,h3,.logo,.eyebrow,.about-txt small,.fatos dt,.agendar-form label { font-fa
 .pill.white,nav.dark .pill { background:var(--gold); color:var(--bg-glow) }
 .pill.white:hover,nav.dark .pill:hover { background:transparent; color:var(--bg-glow); border-color:var(--bg-glow) }
 .pill.ghost { background:transparent; color:#fff; border:1px solid #fff9 }
-.card,.ph,.about-photo,.scale video,.agendar-form { border-radius:2px }
+.scale video { border-radius:26px }
+.ph { border-radius:22px }
+.about-photo { border-radius:28px }
+.agendar-form { border-radius:20px }
 .ph,.about-photo { border:1px solid var(--line) }
 .fatos { border-top:1px solid var(--line) }
 .nav-ap { height:46px; width:auto; display:block; transition:filter .3s }
