@@ -37,12 +37,13 @@ export default function Home() {
         <Media id="hero-ia" className="bg" eager />
         <div className="shade" />
         <div className="center top">
-          <small className="eyebrow">{CRECI} · São Paulo</small>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero-logo" src="/logo-t-claro.png" alt="Patrícia Inocêncio · Imóveis de Alto Padrão · CRECI 310455-F" />
           <h1>Criando conexões e bons encontros.</h1>
           <p>Corretora de imóveis de alto padrão. Especialista em W Residences.</p>
           <div className="hero-cta">
-            <a className="pill white" href={waLink(MSG)} target="_blank" rel="noreferrer">Falar no WhatsApp</a>
-            <a className="pill ghost" href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram @patricia.c.inocencio</a>
+            <a className="btn-pill" href={waLink(MSG)} target="_blank" rel="noreferrer">Falar no WhatsApp<i aria-hidden>↗</i></a>
+            <a className="btn-pill ghost" href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram @patricia.c.inocencio<i aria-hidden>↗</i></a>
           </div>
         </div>
         <div className="cap"><b>W Residences</b><span>São Paulo</span></div>
@@ -102,7 +103,7 @@ export default function Home() {
               <small>Sobre a Patricia</small>
               <h2>Criando conexões, bons encontros e histórias.</h2>
               <p>Patricia Inocêncio é corretora de imóveis de alto padrão, especialista no W Residences, em São Paulo. {CRECI}.</p>
-              <a className="pill" href={waLink(MSG)} target="_blank" rel="noreferrer">Conversar com a Patricia</a>
+              <a className="btn-pill" href={waLink(MSG)} target="_blank" rel="noreferrer">Conversar com a Patricia<i aria-hidden>↗</i></a>
             </div>
           </Reveal>
           <dl className="fatos">
@@ -118,7 +119,7 @@ export default function Home() {
           <Reveal className="center top">
             <h2>Seu próximo endereço começa por uma conversa.</h2>
             <p>Me conte o que você procura.</p>
-            <a className="pill white" href="#contato">Marcar conversa</a>
+            <a className="btn-pill" href="#contato">Marcar conversa<i aria-hidden>↗</i></a>
           </Reveal>
         </section>
 
@@ -141,7 +142,8 @@ export default function Home() {
             <a href={INSTAGRAM} target="_blank" rel="noreferrer">@patricia.c.inocencio</a>
           </div>
           <div className="row credit"><span>Desenvolvido por MarcosLab</span></div>
-          <div className="word" aria-hidden>Patricia Inocêncio</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="word" src="/logo-t-claro.png" alt="Patrícia Inocêncio · Imóveis de Alto Padrão" />
         </footer>
       </div>
 

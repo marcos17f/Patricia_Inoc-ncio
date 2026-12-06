@@ -1,5 +1,5 @@
 .barra {
-  --bi-escuro: #212529; --bi-claro: #f8f9fa; --bi-linha: #e5e7eb; --bi-azul: #1967d2;
+  --bi-escuro: #542123; --bi-claro: #FDEBEC; --bi-linha: #F6D5D8; --bi-azul: #AD5B58;
   display: flex; align-items: center; gap: 4px;
   width: 100%; max-width: 970px; min-height: 58px; margin: 0 auto; padding: 6px 8px 6px 20px;
   background: #fff; border-radius: 50px; color: var(--bi-escuro);
@@ -28,7 +28,7 @@
   border: 0; border-radius: 50px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .mais { background: var(--bi-claro); color: var(--bi-escuro); }
-.enviar { background: var(--bi-escuro); color: #fff; }
+.enviar { background: linear-gradient(135deg,#DA9A97,#AD5B58 60%,#682727); color: #fff; }
 .contador {
   display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
   border-radius: 10px; background: var(--bi-azul); color: #fff; font-size: 12px;

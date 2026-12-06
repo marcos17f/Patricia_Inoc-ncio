@@ -1,5 +1,5 @@
 .modal {
-  --mf-azul: #0d6efd; --mf-cinza: #6c757d; --mf-linha: #dee2e6; --mf-texto: #212529;
+  --mf-azul: #AD5B58; --mf-cinza: #583638; --mf-linha: #F6D5D8; --mf-texto: #542123;
   width: min(600px, calc(100% - 24px));
   margin: 40px auto auto; /* topo da tela */
   padding: 0; border: 0; border-radius: 12px;

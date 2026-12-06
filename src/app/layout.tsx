@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
-import { Outfit } from "next/font/google"
+import { Cinzel, Cormorant_Garamond } from "next/font/google"
 import "./globals.css"
 
-const font = Outfit({ subsets: ["latin"], weight: ["300", "400", "500"] })
+const corpo = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-corpo" })
+const titulo = Cinzel({ subsets: ["latin"], weight: ["400", "500"], variable: "--f-titulo" })
 
 export const metadata: Metadata = {
   title: "Patricia Inocêncio · Corretora de Imóveis de Alto Padrão em São Paulo",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className={font.className}>{children}</body>
+      <body className={`${corpo.variable} ${titulo.variable}`}>{children}</body>
     </html>
   )
 }

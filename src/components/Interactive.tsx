@@ -30,7 +30,7 @@ export function Nav() {
   }, [])
   return (
     <nav ref={ref} className="dark">
-      <a href="#inicio" className="logo">Patricia Inocêncio</a>
+      <a href="#inicio" className="logo" aria-label="Patrícia Inocêncio">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="nav-ap ap-claro" src="/logo-ap-claro.png" alt="AP" /><img className="nav-ap ap-escuro" src="/logo-ap.png" alt="" aria-hidden /></a>
       <div className="links">
         <a href="#inicio">Início</a>
         <a href="#imoveis">Imóveis</a>
@@ -38,7 +38,7 @@ export function Nav() {
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
       </div>
-      <a className="pill" href="#contato">Agendar visita</a>
+      <a className="btn-pill" href="#contato">Agendar visita<i aria-hidden>↗</i></a>
     </nav>
   )
 }
@@ -153,7 +153,7 @@ export function Agendar() {
       <label>Seu nome
         <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Como posso te chamar?" autoComplete="name" required />
       </label>
-      <button type="submit" className="pill white">Confirmar pelo WhatsApp</button>
+      <button type="submit" className="btn-pill">Confirmar pelo WhatsApp<i aria-hidden>↗</i></button>
     </form>
   )
 }

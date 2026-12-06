@@ -33,8 +33,8 @@ export default async function Imoveis({ searchParams }: { searchParams: Promise<
         ))}
       </div>
       {!lista.length && (
-        <a className="pill" style={{ marginTop: 24 }} target="_blank" rel="noreferrer"
-          href={waLink("Olá, Patricia! Não encontrei o imóvel que procuro no site.")}>Falar com a Patricia</a>
+        <a className="btn-pill" style={{ marginTop: 24 }} target="_blank" rel="noreferrer"
+          href={waLink("Olá, Patricia! Não encontrei o imóvel que procuro no site.")}>Falar com a Patricia<i aria-hidden>↗</i></a>
       )}
     </main>
   )
